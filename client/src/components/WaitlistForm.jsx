@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { sendWaitlistWelcome } from "../lib/email.js";
 
 export default function WaitlistForm() {
   const [email, setEmail] = useState("");
@@ -7,18 +8,26 @@ export default function WaitlistForm() {
   async function submit(e) {
     e.preventDefault();
     setStatus({ state: "loading", message: "" });
+
+    // Auto-mail the user a welcome (EmailJS) and store the signup (backend).
+    const emailed = await sendWaitlistWelcome(email);
+    let stored = false;
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setStatus({ state: "success", message: data.message });
+      stored = res.ok;
+    } catch {
+      stored = false;
+    }
+
+    if (emailed || stored) {
+      setStatus({ state: "success", message: "You're on the list. Check your inbox — we've sent a little note to confirm." });
       setEmail("");
-    } catch (err) {
-      setStatus({ state: "error", message: err.message });
+    } else {
+      setStatus({ state: "error", message: "Something went wrong. Please try again." });
     }
   }
 

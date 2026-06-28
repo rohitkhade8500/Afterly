@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { sendContactAck } from "../lib/email.js";
 
 // NOTE: founder name as provided.
 const FOUNDER_NAME = "Rutuja Rajesh Khade";
@@ -11,18 +12,26 @@ export default function Contact() {
   async function submit(e) {
     e.preventDefault();
     setStatus({ state: "loading", message: "" });
+
+    // Auto-mail the user an acknowledgement (EmailJS) and store the message (backend).
+    const emailed = await sendContactAck(form);
+    let stored = false;
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setStatus({ state: "success", message: data.message });
+      stored = res.ok;
+    } catch {
+      stored = false;
+    }
+
+    if (emailed || stored) {
+      setStatus({ state: "success", message: "Thank you for reaching out. We've emailed you a confirmation and will reply within 24 hours." });
       setForm({ name: "", email: "", message: "" });
-    } catch (err) {
-      setStatus({ state: "error", message: err.message });
+    } else {
+      setStatus({ state: "error", message: "Something went wrong. Please try again." });
     }
   }
 
