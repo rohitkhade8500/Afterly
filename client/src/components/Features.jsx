@@ -27,7 +27,7 @@ const features = [
   {
     icon: "🔒",
     title: "Private &amp; secure",
-    text: "Your information is encrypted and never sold. Afterly only uses it to help you complete the steps you choose.",
+    text: "Encrypted in transit and at rest, never sold, and deletable on request. Built with India's DPDP and GDPR principles in mind — your data is used only for the steps you choose.",
   },
 ];
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf7f1" />
+      <stop offset="100%" stop-color="#e9f1ec" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Logo mark -->
+  <g transform="translate(96,90)">
+    <rect width="64" height="64" rx="16" fill="#4f7d6e" />
+    <path d="M32 47c0-12 7-20 17-21-1 12-8 20-17 21z" fill="#e9f1ec" />
+    <path d="M32 47c0-9-5-16-13-17 1 9 5 15 13 17z" fill="#c79a5b" />
+    <path d="M32 48V30" stroke="#e9f1ec" stroke-width="3" stroke-linecap="round" />
+    <text x="84" y="44" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#2c2a32">After<tspan fill="#4f7d6e">ly</tspan></text>
+  </g>
+
+  <!-- Eyebrow -->
+  <text x="96" y="250" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#4f7d6e">AI-POWERED AFTER-LOSS SUPPORT</text>
+
+  <!-- Headline -->
+  <text x="96" y="330" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#2c2a32">When someone you love dies,</text>
+  <text x="96" y="408" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#4f7d6e">our AI handles the paperwork.</text>
+
+  <!-- Subline -->
+  <text x="96" y="476" font-family="Inter, Arial, sans-serif" font-size="28" fill="#54515e">One clear, guided plan — so grieving families don't face it alone.</text>
+
+  <!-- Footer chips -->
+  <g font-family="Inter, Arial, sans-serif" font-size="22" fill="#54515e">
+    <text x="96" y="556">✓ AI-built plan in minutes</text>
+    <text x="470" y="556">✓ Pre-filled letters &amp; forms</text>
+    <text x="860" y="556">✓ Private &amp; secure</text>
+  </g>
+
+  <text x="1104" y="600" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" fill="#8a8693">afterly.in</text>
+</svg>

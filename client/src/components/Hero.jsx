@@ -25,6 +25,9 @@ export default function Hero() {
           </p>
 
           <div className="mt-7" id="waitlist">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold text-sage-dark bg-sage-light border border-sage/20 rounded-full px-3 py-1 mb-3">
+              <span className="w-2 h-2 rounded-full bg-sage animate-pulse" /> Now in early access — onboarding our first families
+            </p>
             <WaitlistForm />
           </div>
 

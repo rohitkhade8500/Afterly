@@ -50,6 +50,14 @@ export default function ChecklistDemo() {
     return list;
   }, [answers]);
 
+  // Group tasks under category headers for a richer, more realistic plan view.
+  const grouped = useMemo(() => {
+    const order = ["First steps", "Legal", "Finance", "Benefits", "Property", "Admin", "Digital", "Personal"];
+    const map = {};
+    for (const t of tasks) (map[t.tag] ||= []).push(t.t);
+    return order.filter((k) => map[k]).map((k) => ({ tag: k, items: map[k] }));
+  }, [tasks]);
+
   return (
     <section id="checklist" className="py-20">
       <div className="container-x">
@@ -93,26 +101,42 @@ export default function ChecklistDemo() {
             </div>
           </div>
 
-          {/* Generated checklist */}
+          {/* Generated checklist, grouped by category */}
           <div className="card p-6 sm:p-7 reveal">
             <div className="flex items-center justify-between mb-4">
               <p className="font-serif text-lg font-600">Your checklist</p>
               <span className="text-xs font-bold text-sage bg-sage-light px-3 py-1 rounded-full">
-                {tasks.length} steps
+                {tasks.length} steps · {grouped.length} {grouped.length === 1 ? "area" : "areas"}
               </span>
             </div>
-            <ul className="space-y-2.5 max-h-[22rem] overflow-y-auto pr-1">
-              {tasks.map((task, i) => (
-                <li key={`${task.t}-${i}`} className="flex items-start gap-3 animate-fade">
-                  <span className="mt-0.5 w-5 h-5 rounded-md border border-ink/20 flex-shrink-0" />
-                  <span className="flex-1 text-sm text-ink">{task.t}</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${TAG_COLORS[task.tag]}`}>
-                    {task.tag}
-                  </span>
-                </li>
+
+            <div className="space-y-4 max-h-[24rem] overflow-y-auto pr-1">
+              {grouped.map((group) => (
+                <div key={group.tag} className="animate-fade">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${TAG_COLORS[group.tag]}`}>
+                      {group.tag}
+                    </span>
+                    <span className="h-px flex-1 bg-ink/5" />
+                  </div>
+                  <ul className="space-y-2">
+                    {group.items.map((item, i) => (
+                      <li key={`${item}-${i}`} className="flex items-start gap-3">
+                        <span className="mt-0.5 w-5 h-5 rounded-md border border-ink/20 flex-shrink-0" />
+                        <span className="flex-1 text-sm text-ink">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-            <a href="#waitlist" className="mt-5 w-full btn btn-primary">Get my full plan →</a>
+            </div>
+
+            <div className="mt-5 rounded-xl bg-sand/70 px-4 py-3 text-sm text-slate2">
+              This is <strong className="text-ink">{tasks.length}</strong> of the{" "}
+              <strong className="text-ink">100+ steps</strong> a family can face. Afterly builds your
+              full plan and prepares the paperwork for each one.
+            </div>
+            <a href="#waitlist" className="mt-4 w-full btn btn-primary">Get my full plan →</a>
           </div>
         </div>
       </div>
