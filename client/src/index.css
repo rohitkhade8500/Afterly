@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased overflow-x-hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-sm transition-all duration-200 cursor-pointer;
+  }
+  .btn-primary {
+    @apply bg-sage text-white shadow-card hover:bg-sage-dark hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply border border-sage/30 text-sage-dark hover:bg-sage-light;
+  }
+  .container-x {
+    @apply w-full max-w-6xl mx-auto px-5 sm:px-6;
+  }
+  .eyebrow {
+    @apply inline-block uppercase tracking-[0.18em] text-xs font-bold text-sage;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-ink/5 shadow-card;
+  }
+}
+
+/* Custom brand scrollbar */
+html { scrollbar-width: thin; scrollbar-color: #4f7d6e transparent; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #f3ede3; }
+::-webkit-scrollbar-thumb {
+  background: #4f7d6e; border-radius: 999px; border: 3px solid #f3ede3; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #3c6253; background-clip: padding-box; }
+
+/* Scroll-reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }

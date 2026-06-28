@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#4f7d6e" />
+  <!-- A gentle leaf / new-growth mark: care after loss -->
+  <path d="M24 35c0-9 5-15 13-16-1 9-6 15-13 16z" fill="#e9f1ec" />
+  <path d="M24 35c0-7-4-12-10-13 1 7 4 11 10 13z" fill="#c79a5b" />
+  <path d="M24 36V22" stroke="#e9f1ec" stroke-width="2.4" stroke-linecap="round" />
+</svg>
